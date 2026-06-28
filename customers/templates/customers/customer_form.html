@@ -1,0 +1,186 @@
+{% extends "dashboards/employee/base_employee.html" %}
+{% load static %}
+
+{% block title %}{{ page_title }}{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/customer_form.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<div class="page-container">
+
+    <div class="page-header">
+        <div>
+            <h1>{{ page_title }}</h1>
+            <p>إدارة بيانات العملاء المسجلين في النظام.</p>
+        </div>
+    </div>
+
+    <form method="post" class="customer-form">
+        {% csrf_token %}
+
+
+        <div class="dashboard-card">
+
+            <div class="card-title">
+                المعلومات الأساسية
+            </div>
+
+            <div class="form-grid">
+
+                <div class="form-group">
+                    <label>{{ form.full_name.label }}</label>
+                    {{ form.full_name }}
+                </div>
+
+                <div class="form-group">
+                    <label>{{ form.national_id.label }}</label>
+                    {{ form.national_id }}
+                </div>
+
+                <div class="form-group">
+                    <label>{{ form.phone.label }}</label>
+                    {{ form.phone }}
+                </div>
+
+                <div class="form-group">
+                    <label>{{ form.email.label }}</label>
+                    {{ form.email }}
+                </div>
+
+            </div>
+
+        </div>
+
+
+
+        <div class="dashboard-card">
+
+            <div class="card-title">
+                البيانات الشخصية
+            </div>
+
+            <div class="form-grid">
+
+                <div class="form-group">
+                    <label>{{ form.birth_date.label }}</label>
+                    {{ form.birth_date }}
+                </div>
+
+                <div class="form-group">
+                    <label>{{ form.gender.label }}</label>
+                    {{ form.gender }}
+                </div>
+
+                <div class="form-group">
+                    <label>{{ form.nationality.label }}</label>
+                    {{ form.nationality }}
+                </div>
+
+                <div class="form-group">
+                    <label>{{ form.employer.label }}</label>
+                    {{ form.employer }}
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="dashboard-card">
+
+            <div class="card-title">
+                معلومات الحساب
+            </div>
+
+            <div class="form-grid">
+
+                <div class="form-group">
+                    <label>{{ form.account_number.label }}</label>
+                    {{ form.account_number }}
+                </div>
+
+                <div class="form-group">
+                    <label>{{ form.iban.label }}</label>
+                    {{ form.iban }}
+                </div>
+
+                <div class="form-group">
+                    <label>{{ form.account_type.label }}</label>
+                    {{ form.account_type }}
+                </div>
+
+                <div class="form-group">
+                    <label>{{ form.account_status.label }}</label>
+                    {{ form.account_status }}
+                </div>
+
+                <div class="form-group">
+                    <label>{{ form.verification_status.label }}</label>
+                    {{ form.verification_status }}
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <div class="dashboard-card">
+
+            <div class="card-title">
+                العنوان
+            </div>
+
+            <div class="form-grid">
+
+                <div class="form-group">
+                    <label>{{ form.city.label }}</label>
+                    {{ form.city }}
+                </div>
+
+                <div class="form-group full-width">
+                    <label>{{ form.national_address.label }}</label>{{ form.national_address }}
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="dashboard-card">
+
+            <div class="card-title">
+                إعدادات العميل
+            </div>
+
+            <div class="checkbox-row">
+
+                {{ form.uses_mobile_app }}
+
+                <label for="{{ form.uses_mobile_app.id_for_label }}">
+                    يستخدم تطبيق البنك
+                </label>
+
+            </div>
+
+        </div>
+
+
+        <div class="form-actions">
+
+            <a href="{% url 'customers:customer_list' %}" class="secondary-btn">
+                رجوع
+            </a>
+
+            <button type="submit" class="primary-btn">
+
+                {{ button_text }}
+            </button>
+
+        </div>
+
+    </form>
+
+</div>
+
+{% endblock %}

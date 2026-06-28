@@ -1,0 +1,68 @@
+{% extends "dashboards/employee/base_employee.html" %}
+{% load static %}
+
+{% block title %}طلبات الاتصال{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/call_requests_list.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<div class="call-flow-page">
+
+    <div class="page-header">
+        <div>
+            <h1>طلبات الاتصال</h1>
+            <p>جميع طلبات الاتصال التي قمتِ بإنشائها.</p>
+        </div>
+
+        <a href="{% url 'calls:select_customer' %}" class="requests-header-action">
+            طلب اتصال جديد
+        </a>
+    </div>
+    <br>
+
+    <div class="dashboard-card requests-list-card">
+        <div class="table-wrapper">
+            <table class="requests-table">
+                <thead>
+                    <tr>
+                        <th>رقم الطلب</th>
+                        <th>العميل</th>
+                        <th>نوع الخدمة</th>
+                        <th>الأولوية</th>
+                        <th>الحالة</th>
+                        <th>التاريخ</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for item in requests %}
+                    <tr>
+                        <td>{{ item.request_number }}</td>
+                        <td>{{ item.customer.full_name }}</td>
+                        <td>{{ item.get_service_type_display }}</td>
+                        <td>{{ item.get_priority_display }}</td>
+                        <td>
+                            <span class="status-badge status-{{ item.status }}">
+                                {{ item.get_status_display }}
+                            </span>
+                        </td>
+                        <td>{{ item.created_at|date:"Y/m/d - h:i A" }}</td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="6" class="empty-table">
+                            لا توجد طلبات اتصال حتى الآن.
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+</div>
+
+{% endblock %}

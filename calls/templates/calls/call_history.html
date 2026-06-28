@@ -1,0 +1,78 @@
+{% extends "dashboards/employee/base_employee.html" %}
+{% load static %}
+
+{% block title %}سجل الاتصالات{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/call_history.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<div class="call-history-page">
+
+    <div class="page-header">
+        <div>
+            <h1>سجل الاتصالات</h1>
+            <p>عرض جميع المكالمات المكتملة والمؤرشفة.</p>
+        </div>
+    </div>
+
+    <div class="dashboard-card">
+
+        <form method="get" class="search-form">
+            <div class="search-box">
+                <input type="text" name="q" value="{{ query }}" placeholder="ابحث باسم العميل">
+            </div>
+
+            <button class="search-btn">بحث</button>
+        </form>
+
+        <div class="table-wrapper">
+            <table class="history-table">
+                <thead>
+                    <tr>
+                        <th>رقم الطلب</th>
+                        <th>العميل</th>
+                        <th>نوع الخدمة</th>
+                        <th>الحالة</th>
+                        <th>مدة المكالمة</th>
+                        <th>التاريخ</th>
+                        <th>الملخص</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for log in logs %}
+                    <tr>
+                        <td>
+                            {% if log.call_request %}
+                                {{ log.call_request.request_number }}
+                            {% else %}
+                                -
+                            {% endif %}
+                        </td>
+
+                        <td>{{ log.customer.full_name }}</td>
+                        <td>{{ log.service_type }}</td>
+                        <td><span class="status-badge">مكتملة</span></td>
+                        <td>{{ log.duration_seconds }} ثانية</td>
+                        <td>{{ log.created_at|date:"Y/m/d - h:i A" }}</td>
+                        <td>{{ log.summary|default:"-"|truncatechars:40 }}</td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="7" class="empty-row">
+                            لا يوجد سجل اتصالات حتى الآن.
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

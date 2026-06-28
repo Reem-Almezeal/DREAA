@@ -1,0 +1,114 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>درع | {% block title %}منصة الموظف{% endblock %}</title>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="{% static 'css/base_auth.css' %}">
+    <link rel="stylesheet" href="{% static 'css/base_employee.css' %}">
+
+    {% block extra_css %}{% endblock %}
+</head>
+
+<body>
+
+<div class="deraa-layout">
+
+    <aside class="deraa-sidebar" id="deraaSidebar">
+
+        <div class="deraa-brand">
+            <h1>درع</h1>
+            <p>المنصة الوطنية للاتصالات البنكية</p>
+        </div>
+
+        <nav class="deraa-menu">
+
+            <a href="{% url 'dashboards:employee_dashboard' %}"
+               class="deraa-menu-link {% if request.path == '/dashboards/employee/' %}active{% endif %}">
+                <span>لوحة التحكم</span>
+            </a>
+
+            <a href="{% url 'calls:select_customer' %}" class="deraa-menu-link">
+                <span>اجراء اتصال</span>
+            </a>
+
+            <a href="{% url 'customers:customer_list' %}" class="deraa-menu-link">
+                <span>العملاء</span>
+            </a>
+
+            <a href="{% url 'calls:call_history' %}" class="deraa-menu-link">
+                <span>سجل الاتصالات</span>
+            </a>
+
+            <a href="{% url 'followups:followup_list' %}" class="deraa-menu-link">
+                <span>المتابعات</span>
+            </a>
+
+            <a href="{% url 'fraud_reports:fraud_report_list' %}" class="deraa-menu-link">
+                <span>البلاغات الأمنية</span>
+            </a>
+
+        </nav>
+
+        <div class="deraa-sidebar-footer">
+            <a href="{% url 'accounts:logout' %}" class="deraa-logout">
+                <span>تسجيل الخروج</span>
+            </a>
+        </div>
+
+    </aside>
+
+    <div class="deraa-page">
+
+        <header class="deraa-navbar">
+
+            <button class="deraa-menu-toggle" id="deraaMenuToggle" type="button">
+                <i class="bi bi-list"></i>
+            </button>
+
+            <form class="deraa-navbar-search" action="#" method="get">
+                <i class="bi bi-search"></i>
+                <input
+                    type="text"
+                    name="q"
+                    placeholder="ابحث عن عميل، مكالمة، أو بلاغ..."
+                    value="{{ request.GET.q|default:'' }}"
+                    autocomplete="off"
+                >
+            </form>
+
+            <div class="deraa-navbar-actions">
+
+                <div class="deraa-user-info">
+                    <span>مرحبًا، {{ request.user.first_name|default:request.user.username }}</span>
+                    <small>موظف بنك</small>
+                </div>
+
+                <button class="deraa-profile-btn" type="button">
+                    {{ request.user.first_name|default:request.user.username|slice:":1" }}
+                </button>
+
+            </div>
+
+        </header>
+
+        <main class="deraa-content">
+            {% block content %}{% endblock %}
+        </main>
+
+    </div>
+
+</div>
+
+<div class="deraa-overlay" id="deraaOverlay"></div>
+
+<script src="{% static 'js/base_employee.js' %}"></script>
+{% block extra_js %}{% endblock %}
+
+</body>
+</html>

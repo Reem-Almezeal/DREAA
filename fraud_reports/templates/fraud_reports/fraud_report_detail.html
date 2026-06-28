@@ -1,0 +1,128 @@
+{% extends "dashboards/employee/base_employee.html" %}
+{% load static %}
+
+{% block title %}تفاصيل البلاغ الأمني{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/fraud_report.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<div class="fraud-page">
+
+    <div class="page-header">
+        <div>
+            <h1>تفاصيل البلاغ الأمني</h1>
+        </div>
+
+        <div class="table-actions">
+            <a href="{% url 'fraud_reports:fraud_report_update' report.id %}" class="edit-btn">تعديل</a>
+            <a href="{% url 'fraud_reports:fraud_report_delete' report.id %}" class="delete-btn">حذف</a>
+        </div>
+    </div>
+
+    <div class="fraud-stats">
+        <div class="stat-card danger">
+            <span>درجة الخطورة</span>
+            <strong>{{ risk_score }}%</strong>
+        </div>
+
+        <div class="stat-card">
+            <span>مستوى الخطر</span>
+            <strong>{{ risk_level }}</strong>
+        </div>
+
+        <div class="stat-card warning">
+            <span>بلاغات مشابهة</span>
+            <strong>{{ similar_count }}</strong>
+        </div>
+
+        <div class="stat-card sama">
+            <span>التوصية </span>
+            <strong>{% if should_prepare_sama %}نعم{% else %}لا{% endif %}</strong>
+        </div>
+    </div>
+
+    <div class="dashboard-card">
+        <h3>بيانات البلاغ</h3>
+        <div class="fraud-info-grid">
+            <div><span>رقم البلاغ</span><strong>{{ report.report_number }}</strong></div>
+            <div><span>العميل</span><strong>{{ report.customer.full_name }}</strong></div>
+            <div><span>نوع الاحتيال</span><strong>{% if report.fraud_type == "other" and report.custom_fraud_type %}{{ report.custom_fraud_type }}{% else %}{{ report.get_fraud_type_display }}{% endif %}</strong></div>
+            <div><span>الخطورة</span><strong>{{ report.get_severity_display }}</strong></div>
+            <div><span>الحالة</span><strong>{{ report.get_status_display }}</strong></div>
+            <div><span>تاريخ الواقعة</span><strong>{{ report.incident_date|date:"Y/m/d" }}</strong></div>
+        </div>
+    </div>
+
+    <div class="dashboard-card">
+        <h3>تحليل النظام</h3>
+        <div class="recommendation-box">
+            {% if should_escalate %}
+                <p>يوصي النظام بتصعيد هذا البلاغ للمشرف بسبب ارتفاع درجة الخطورة أو وجود مؤشرات احتيال متكررة.</p>
+            {% else %}
+                <p>لا توجد حاجة فورية للتصعيد، مع الاستمرار في المتابعة والمراقبة.</p>
+            {% endif %}
+
+            {% if should_prepare_sama %}
+                <p>هذا البلاغ مؤهل ليكون ضمن تقرير البنك المركزي السعودي بسبب مستوى الخطر أو تكرار النمط.</p>
+            {% endif %}
+        </div>
+    </div>
+
+    <div class="dashboard-card">
+        <h3>تفاصيل الواقعة</h3>
+        <p class="detail-text">{{ report.description }}</p>
+    </div>
+
+    <div class="dashboard-card">
+        <h3>الإجراءات والتوصيات</h3>
+        <div class="fraud-info-grid">
+            <div><span>تأمين الحساب</span><strong>{% if report.is_customer_account_secured %}نعم{% else %}لا{% endif %}</strong></div>
+            <div><span>إيقاف البطاقة</span><strong>{% if report.is_card_blocked %}نعم{% else %}لا{% endif %}</strong></div>
+            <div><span>التصعيد للمشرف</span><strong>{% if report.is_escalated_to_supervisor %}نعم{% else %}لا{% endif %}</strong></div>
+            <div><span>جاهز لتقرير ساما</span><strong>{% if report.is_ready_for_sama_report %}نعم{% else %}لا{% endif %}</strong></div>
+        </div>
+
+        <p class="detail-text">{{ report.action_taken|default:"لا توجد إجراءات مسجلة." }}</p>
+        <p class="detail-text">{{ report.recommendation|default:"لا توجد توصيات مسجلة." }}</p>
+    </div>
+
+    <div class="dashboard-card">
+        <h3>بلاغات مشابهة خلال آخر 14 يوم</h3>
+
+        <div class="table-wrapper">
+            <table class="fraud-table">
+                <thead>
+                    <tr>
+                        <th>رقم البلاغ</th>
+                        <th>العميل</th>
+                        <th>النوع</th>
+                        <th>الخطورة</th>
+                        <th>التاريخ</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for item in similar_reports %}
+                    <tr>
+                        <td>{{ item.report_number }}</td>
+                        <td>{{ item.customer.full_name }}</td>
+                        <td>{{ item.get_fraud_type_display }}</td>
+                        <td>{{ item.get_severity_display }}</td>
+                        <td>{{ item.created_at|date:"Y/m/d" }}</td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="5" class="empty-row">لا توجد بلاغات مشابهة حالياً.</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+</div>
+
+{% endblock %}

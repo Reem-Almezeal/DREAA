@@ -1,0 +1,67 @@
+{% extends "dashboards/employee/base_employee.html" %}
+{% load static %}
+
+{% block title %}حذف العميل{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/customer_detail.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<div class="delete-page">
+
+    <div class="delete-card">
+
+        <h1>حذف العميل</h1>
+
+        <p class="delete-text">
+            سيتم حذف بيانات العميل نهائياً من النظام.
+            <br>
+            لا يمكن التراجع عن هذه العملية.
+        </p>
+
+        <div class="customer-summary">
+
+            <div>
+                <span>اسم العميل</span>
+                <strong>{{ customer.full_name }}</strong>
+            </div>
+
+            <div>
+                <span>رقم العميل</span>
+                <strong>{{ customer.customer_number }}</strong>
+            </div>
+
+            <div>
+                <span>رقم الهوية</span>
+                <strong>{{ customer.national_id }}</strong>
+            </div>
+
+        </div>
+
+        <form method="post">
+
+            {% csrf_token %}
+
+            <div class="delete-actions">
+
+                <a href="{% url 'customers:customer_list' %}"
+                   class="secondary-btn">
+                    إلغاء
+                </a>
+
+                <button type="submit"
+                        class="danger-btn">
+                    نعم، حذف العميل
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+{% endblock %}

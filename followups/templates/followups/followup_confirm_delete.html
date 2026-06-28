@@ -1,0 +1,57 @@
+{% extends "dashboards/employee/base_employee.html" %}
+{% load static %}
+
+{% block title %}حذف المتابعة{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/followup.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<div class="delete-page">
+
+    <div class="delete-card">
+
+        <h1>حذف المتابعة</h1>
+
+        <p>
+            سيتم حذف متابعة العميل نهائيًا من النظام.
+            <br>
+            لا يمكن التراجع عن هذه العملية.
+        </p>
+
+        <div class="customer-summary">
+            <div>
+                <span>العميل</span>
+                <strong>{{ followup.customer.full_name }}</strong>
+            </div>
+
+            <div>
+                <span>العنوان</span>
+                <strong>{{ followup.title }}</strong>
+            </div>
+
+            <div>
+                <span>الحالة</span>
+                <strong>{{ followup.get_status_display }}</strong>
+            </div>
+        </div>
+
+        <form method="post" class="delete-actions">
+            {% csrf_token %}
+
+            <a href="{% url 'followups:followup_list' %}" class="secondary-btn">
+                إلغاء
+            </a>
+
+            <button type="submit" class="danger-btn">
+                نعم، حذف المتابعة
+            </button>
+        </form>
+
+    </div>
+
+</div>
+
+{% endblock %}

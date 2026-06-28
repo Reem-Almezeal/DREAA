@@ -1,0 +1,66 @@
+{% extends "dashboards/employee/base_employee.html" %}
+{% load static %}
+
+{% block title %}اختيار العميل{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/call_request.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<div class="call-flow-page">
+
+    <div class="page-header">
+        <div>
+            <h1>اجراء الاتصال</h1>
+            <p>اختر العميل الذي ترغب ببدء اتصال موثق معه.</p>
+        </div>
+    </div>
+
+    <div class="dashboard-card">
+
+        <form method="get" class="customer-search-form">
+            <div class="search-box">
+                <i class="bi bi-search"></i>
+                <input type="text" name="q" value="{{ query }}" placeholder="ابحث باسم العميل أو رقم الهوية أو الجوال">
+            </div>
+
+            <button type="submit" class="primary-action">
+                بحث
+            </button>
+        </form>
+
+        <div class="customers-list">
+
+            {% for customer in customers %}
+                <div class="customer-card">
+                    <div class="customer-info">
+                        <div class="customer-avatar">
+                            <i class="bi bi-person"></i>
+                        </div>
+
+                        <div>
+                            <h3>{{ customer.full_name }}</h3>
+                            <p>{{ customer.phone }}</p>
+                        </div>
+                    </div>
+                    <a href="{% url 'calls:create_call_request' customer.id %}"
+                    class="select-customer-btn">
+                        اختيار العميل
+                    </a>
+                </div>
+            {% empty %}
+                <div class="empty-alerts">
+                    <i class="bi bi-person-x"></i>
+                    <p>لا يوجد عملاء مطابقين للبحث.</p>
+                </div>
+            {% endfor %}
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

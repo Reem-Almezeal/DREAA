@@ -1,0 +1,150 @@
+{% extends "dashboards/employee/base_employee.html" %}
+{% load static %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/dashboard.css' %}">
+{% endblock %}
+
+{% block title %}لوحة تحكم الموظف{% endblock %}
+
+{% block content %}
+
+<div class="employee-dashboard">
+
+    <div class="page-header">
+        <div>
+            <h1>لوحة التحكم</h1>
+            <p>نظرة عامة على طلبات الاتصال والمتابعات والبلاغات الأمنية.</p>
+        </div>
+
+        <a href="{% url 'calls:select_customer' %}" class="primary-action">
+            إجراء اتصال
+        </a>
+    </div>
+
+    <section class="stats-grid">
+
+        <div class="stat-card">
+            <div class="stat-icon">
+                <i class="bi bi-telephone"></i>
+            </div>
+            <div>
+                <span>طلبات الاتصال</span>
+                <h2>{{ call_requests_count }}</h2>
+            </div>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-icon">
+                <i class="bi bi-calendar-check"></i>
+            </div>
+            <div>
+                <span>متابعات اليوم</span>
+                <h2>{{ today_followups_count }}</h2>
+            </div>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-icon">
+                <i class="bi bi-check-circle"></i>
+            </div>
+            <div>
+                <span>مكالمات مكتملة اليوم</span>
+                <h2>{{ completed_calls_today_count }}</h2>
+            </div>
+        </div>
+
+        <div class="stat-card danger">
+            <div class="stat-icon">
+                <i class="bi bi-shield-exclamation"></i>
+            </div>
+            <div>
+                <span>بلاغات أمنية</span>
+                <h2>{{ security_reports_count }}</h2>
+            </div>
+        </div>
+
+    </section>
+
+    <section class="dashboard-grid">
+
+        <div class="dashboard-card">
+            <div class="card-header">
+                <h3>آخر العملاء الذين تم التواصل معهم</h3>
+                <a href="#">عرض الكل</a>
+            </div>
+
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>اسم العميل</th>
+                            <th>نوع الخدمة</th>
+                            <th>آخر تواصل</th>
+                            <th>الحالة</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        {% for call in recent_calls %}
+                            <tr>
+                                <td>{{ call.customer.full_name }}</td>
+                                <td>{{ call.get_service_type_display|default:call.service_type }}</td>
+                                <td>{{ call.call_date|date:"Y/m/d - h:i A" }}</td>
+                                <td>
+                                    {% if call.status == "completed" or call.status == "COMPLETED" %}
+                                        <span class="status success">{{ call.get_status_display }}</span>
+                                    {% elif call.status == "missed" or call.status == "MISSED" %}
+                                        <span class="status muted">{{ call.get_status_display }}</span>
+                                    {% elif call.status == "rejected" or call.status == "REJECTED" %}
+                                        <span class="status danger">{{ call.get_status_display }}</span>
+                                    {% else %}
+                                        <span class="status warning">{{ call.get_status_display }}</span>
+                                    {% endif %}
+                                </td>
+                            </tr>
+                        {% empty %}
+                            <tr>
+                                <td colspan="4" class="empty-table">
+                                    لا توجد مكالمات حتى الآن
+                                </td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+
+                </table>
+            </div>
+        </div>
+
+        <div class="dashboard-card alerts-card">
+            <div class="card-header"><h3>تنبيهات مهمة</h3>
+            </div>
+
+            {% for alert in important_alerts %}
+                <div class="alert-item {{ alert.type }}">
+                    {% if alert.type == "danger" %}
+                        <i class="bi bi-shield-exclamation"></i>
+                    {% elif alert.type == "warning" %}
+                        <i class="bi bi-exclamation-triangle"></i>
+                    {% else %}
+                        <i class="bi bi-info-circle"></i>
+                    {% endif %}
+
+                    <div>
+                        <h4>{{ alert.title }}</h4>
+                        <p>{{ alert.description }}</p>
+                    </div>
+                </div>
+            {% empty %}
+                <div class="empty-alerts">
+                    <i class="bi bi-check-circle"></i>
+                    <p>لا توجد تنبيهات مهمة حاليًا.</p>
+                </div>
+            {% endfor %}
+        </div>
+
+    </section>
+
+</div>
+
+{% endblock %}

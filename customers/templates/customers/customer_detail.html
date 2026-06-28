@@ -1,0 +1,108 @@
+{% extends "dashboards/employee/base_employee.html" %}
+{% load static %}
+
+{% block title %}تفاصيل العميل{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/customer_detail.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<div class="customer-detail-page">
+
+    <div class="page-header">
+        <div>
+            <h1>تفاصيل العميل</h1>
+            <p>عرض بيانات العميل وسجل طلبات الاتصال.</p>
+        </div>
+
+        <div class="header-actions">
+            <a href="{% url 'calls:create_call_request' customer.id %}" class="primary-btn">
+                اجراء اتصال
+            </a>
+
+            <a href="{% url 'customers:customer_update' customer.id %}" class="secondary-btn">
+                تعديل البيانات
+            </a>
+        </div>
+    </div>
+
+    <div class="dashboard-card profile-card">
+        <div class="profile-avatar">
+            <i class="bi bi-person"></i>
+        </div>
+
+        <div>
+            <h2>{{ customer.full_name }}</h2>
+            <p>{{ customer.customer_number }}</p>
+        </div>
+
+        <span class="status-badge">
+            {{ customer.get_account_status_display }}
+        </span>
+    </div>
+
+    <div class="details-grid">
+
+        <div class="dashboard-card">
+            <h3>المعلومات الأساسية</h3>
+
+            <div class="info-list">
+                <div><span>رقم الهوية</span><strong>{{ customer.national_id }}</strong></div>
+                <div><span>الجوال</span><strong>{{ customer.phone }}</strong></div>
+                <div><span>البريد</span><strong>{{ customer.email|default:"-" }}</strong></div>
+                <div><span>الجنسية</span><strong>{{ customer.nationality }}</strong></div>
+            </div>
+        </div>
+
+        <div class="dashboard-card">
+            <h3>معلومات الحساب</h3>
+
+            <div class="info-list">
+                <div><span>رقم الحساب</span><strong>{{ customer.account_number|default:"-" }}</strong></div>
+                <div><span>IBAN</span><strong>{{ customer.iban|default:"-" }}</strong></div>
+                <div><span>نوع الحساب</span><strong>{{ customer.get_account_type_display }}</strong></div>
+                <div><span>حالة التحقق</span><strong>{{ customer.get_verification_status_display }}</strong></div>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="dashboard-card">
+        <h3>سجل طلبات الاتصال</h3>
+
+        <div class="table-wrapper">
+            <table class="calls-table">
+                <thead>
+                    <tr>
+                        <th>رقم الطلب</th>
+                        <th>نوع الخدمة</th>
+                        <th>الأولوية</th>
+                        <th>الحالة</th>
+                        <th>التاريخ</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for call in call_requests %}
+                    <tr>
+                        <td>{{ call.request_number }}</td>
+                        <td>{{ call.get_service_type_display }}</td>
+                        <td>{{ call.get_priority_display }}</td>
+                        <td>{{ call.get_status_display }}</td>
+                        <td>{{ call.created_at|date:"Y/m/d - h:i A" }}</td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="5" class="empty-row">لا توجد طلبات اتصال لهذا العميل.</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+</div>
+
+{% endblock %}

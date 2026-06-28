@@ -1,0 +1,57 @@
+{% extends 'accounts/base_auth.html' %}
+{% load static %}
+{% block auth_title %}تسجيل الدخول{% endblock %}
+{% block auth_content %}
+<h1>مرحبًا بك في درع</h1>
+<p>
+منصة وطنية للاتصالات البنكية الموثقة
+</p>
+{% if messages %}
+{% for message in messages %}
+
+{{ message }}
+
+{% endfor %}
+{% endif %}
+<form method="post" class="auth-form">
+    {% csrf_token %}
+<div class="auth-field">
+    <label>
+        البريد الإلكتروني
+        <span>*</span>
+    </label>
+
+    <div class="auth-input">
+        <i class="bi bi-envelope"></i>
+        {{ form.username }}
+    </div>
+
+    {{ form.username.errors }}
+</div>
+
+<div class="auth-field">
+    <label>
+        كلمة المرور
+        <span>*</span>
+    </label>
+
+    <div class="auth-input">
+        <i class="bi bi-lock"></i>
+        {{ form.password }}
+    </div>
+
+    {{ form.password.errors }}
+</div>
+
+{{ form.non_field_errors }}
+
+<button type="submit" class="auth-submit">
+    تسجيل الدخول
+</button>
+</form>
+<div class="auth-extra">
+    <a href="#">
+        نسيت كلمة المرور؟
+    </a>
+</div>
+{% endblock %}

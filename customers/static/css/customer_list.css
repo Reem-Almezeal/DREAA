@@ -1,0 +1,167 @@
+.customers-page {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.primary-btn,
+.search-btn {
+    min-height: var(--button-height);
+    padding: 0 22px;
+    border: none;
+    border-radius: var(--radius-md);
+    background: var(--main-gradient);
+    color: var(--white-color);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    font-weight: var(--font-semibold);
+    cursor: pointer;
+    text-decoration: none;
+}
+
+.search-form {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 22px;
+}
+
+.search-box {
+    flex: 1;
+    min-height: var(--input-height);
+    padding: 0 14px;
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--white-color);
+}
+
+.search-box i {
+    color: var(--muted-color);
+}
+
+.search-box input {
+    width: 100%;
+    border: 0;
+    outline: 0;
+    background: transparent;
+    color: var(--text-color);
+    font-family: inherit;
+}
+
+.table-wrapper {
+    overflow-x: auto;
+}
+
+.customers-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.customers-table th,
+.customers-table td {
+    padding: 16px 14px;
+    text-align: right;
+    border-bottom: 1px solid var(--border-color);
+    white-space: nowrap;
+}
+
+.customers-table th {
+    color: var(--dark-color);
+    font-weight: var(--font-bold);
+    background: rgba(0, 108, 79, 0.06);
+}
+
+.customers-table td {
+    color: var(--text-color);
+}
+
+.table-actions {
+    display: flex;
+    gap: 8px;
+}
+
+.view-btn,
+.edit-btn,
+.delete-btn {
+    min-height: 34px;
+    padding: 0 12px;
+    border-radius: var(--radius-sm);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: var(--small-size);
+    font-weight: var(--font-semibold);
+    text-decoration: none;
+}
+
+.view-btn {
+    background: rgba(0, 108, 79, 0.10);
+    color: var(--primary-color);
+}
+
+.edit-btn {
+    background: rgba(201, 162, 39, 0.14);
+    color: var(--secondary-color);
+}
+
+.delete-btn {
+    background: rgba(220, 53, 69, 0.12);
+    color: #dc3545;
+}
+
+.empty-row {
+    text-align: center !important;
+    color: var(--muted-color) !important;
+    padding: 32px !important;
+}
+
+@media (max-width: 991px) {
+    .customers-table th,
+    .customers-table td {
+        padding: 14px 12px;
+        font-size: 0.9rem;
+    }
+}
+
+@media (max-width: 767px) {
+    .page-header {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .primary-btn {
+        width: 100%;
+    }
+
+    .search-form {
+        flex-direction: column;
+    }
+
+    .search-btn {
+        width: 100%;
+    }
+
+    .customers-table {
+        min-width: 760px;
+    }
+}
+
+@media (max-width: 480px) {
+    .customers-table {
+        min-width: 700px;
+    }
+
+    .customers-table th,
+    .customers-table td {
+        padding: 12px 10px;
+        font-size: 0.8rem;
+    }
+
+    .table-actions {
+        gap: 6px;
+    }
+}

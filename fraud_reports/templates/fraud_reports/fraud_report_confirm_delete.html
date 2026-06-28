@@ -1,0 +1,55 @@
+{% extends "dashboards/employee/base_employee.html" %}
+{% load static %}
+
+{% block title %}حذف البلاغ الأمني{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/fraud_report.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<div class="delete-page">
+    <div class="delete-card">
+
+        <h1>حذف البلاغ الأمني</h1>
+
+        <p>
+            سيتم حذف البلاغ رقم
+            <strong>{{ report.report_number }}</strong>
+            نهائيًا من النظام.
+        </p>
+
+        <div class="customer-summary">
+            <div>
+                <span>العميل</span>
+                <strong>{{ report.customer.full_name }}</strong>
+            </div>
+
+            <div>
+                <span>نوع البلاغ</span>
+                <strong>{{ report.get_fraud_type_display }}</strong>
+            </div>
+
+            <div>
+                <span>الحالة</span>
+                <strong>{{ report.get_status_display }}</strong>
+            </div>
+        </div>
+
+        <form method="post" class="delete-actions">
+            {% csrf_token %}
+
+            <a href="{% url 'fraud_reports:fraud_report_list' %}" class="secondary-btn">
+                إلغاء
+            </a>
+
+            <button type="submit" class="danger-btn">
+                نعم، حذف البلاغ
+            </button>
+        </form>
+
+    </div>
+</div>
+
+{% endblock %}

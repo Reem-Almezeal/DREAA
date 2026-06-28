@@ -1,0 +1,82 @@
+{% extends "dashboards/employee/base_employee.html" %}
+{% load static %}
+
+{% block title %}المكالمة النشطة{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/active_call.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<div class="active-call-page">
+
+    <div class="active-call-card">
+
+
+
+        <div class="call-timer" id="activeCallTimer">00:00</div>
+
+        <div class="caller-avatar">
+            <i class="bi bi-person"></i>
+        </div>
+
+        <h1>{{ call_request.customer.full_name }}</h1>
+        <p>العميل</p>
+
+        <div class="call-info">
+            <strong>{{ call_request.get_service_type_display }}</strong>
+            <span>{{ call_request.reason }}</span>
+        </div>
+
+        <div class="call-actions">
+            <button type="button" class="call-action-btn" id="muteBtn">
+                <i class="bi bi-mic-mute"></i>
+                <span>كتم الصوت</span>
+            </button>
+
+            <button type="button" class="end-call-btn" id="openEndModalBtn">
+                <i class="bi bi-telephone-x-fill"></i>
+                <span>إنهاء المكالمة</span>
+            </button>
+        </div>
+
+
+        <p class="mic-status" id="micStatus">جاري طلب صلاحية الميكروفون...</p>
+
+    </div>
+</div>
+
+<div class="end-call-modal" id="endCallModal">
+    <form method="post" action="{% url 'calls:end_call_request' call_request.id %}" class="end-call-modal-card">
+        {% csrf_token %}
+
+        <input type="hidden" name="duration_seconds" id="durationSecondsInput">
+
+        <h2>إنهاء المكالمة</h2>
+        <p>هل ترغبين بإضافة المكالمة إلى المتابعات؟</p>
+
+        <label>ملخص المكالمة</label>
+        <textarea name="call_summary" placeholder=" اكتب ملخصًا مختصرًا للمكالمة"></textarea>
+
+        <label>إضافة متابعة؟</label>
+        <select name="wants_followup">
+            <option value="no">لا</option>
+            <option value="yes">نعم</option>
+        </select>
+
+        <label>سبب المتابعة</label>
+        <textarea name="followup_reason" placeholder="مثال: العميل يحتاج إعادة تواصل لاحقًا"></textarea>
+
+        <div class="modal-actions">
+            <button type="button" class="modal-cancel-btn" id="closeEndModalBtn">رجوع</button>
+            <button type="submit" class="modal-submit-btn" id="confirmEndCallBtn">إنهاء وحفظ</button>
+        </div>
+    </form>
+</div>
+
+{% endblock %}
+
+{% block extra_js %}
+<script src="{% static 'js/active_call.js' %}"></script>
+{% endblock %}

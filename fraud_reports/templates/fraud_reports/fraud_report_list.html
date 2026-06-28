@@ -1,0 +1,137 @@
+{% extends "dashboards/employee/base_employee.html" %}
+{% load static %}
+
+{% block title %}البلاغات الأمنية{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/fraud_report.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<div class="fraud-page">
+
+    <div class="page-header">
+        <div>
+            <h1>البلاغات الأمنية</h1>
+            <p>مركز رصد وتحليل بلاغات الاحتيال المالي</p>
+        </div>
+
+        <a href="{% url 'fraud_reports:fraud_report_create' %}" class="primary-btn">
+            إضافة بلاغ
+        </a>
+    </div>
+
+    <div class="fraud-stats">
+        <div class="stat-card">
+            <span>البلاغات المفتوحة</span>
+            <strong>{{ open_count }}</strong>
+        </div>
+
+        <div class="stat-card warning">
+            <span>تحت المراجعة</span>
+            <strong>{{ review_count }}</strong>
+        </div>
+
+        <div class="stat-card danger">
+            <span>حرجة</span>
+            <strong>{{ critical_count }}</strong>
+        </div>
+
+        <div class="stat-card sama">
+            <span>جاهزة للرفع</span>
+            <strong>{{ sama_ready_count }}</strong>
+        </div>
+    </div>
+
+    <div class="dashboard-card">
+        <h3>طرق احتيال جديدة مرصودة</h3>
+
+        <div class="new-methods">
+            {% for item in new_methods %}
+                <div class="method-card">
+                    <span>{{ item.custom_fraud_type }}</span>
+                    <small>{{ item.created_at|date:"Y/m/d" }}</small>
+                </div>
+            {% empty %}
+                <p class="empty-text">لا توجد طرق احتيال جديدة حتى الآن.</p>
+            {% endfor %}
+        </div>
+    </div>
+
+    <div class="dashboard-card">
+
+        <form method="get" class="search-form">
+            <div class="search-box">
+                <i class="bi bi-search"></i>
+                <input type="text" name="q" value="{{ query }}" placeholder="ابحث برقم البلاغ أو العميل أو الرقم المشبوه">
+            </div>
+
+            <button class="search-btn">بحث</button>
+        </form>
+
+        <div class="table-wrapper">
+            <table class="fraud-table">
+                <thead>
+                    <tr>
+                        <th>رقم البلاغ</th>
+                        <th>العميل</th>
+                        <th>نوع الاحتيال</th>
+                        <th>الخطورة</th>
+                        <th>الحالة</th>
+                        <th>التاريخ</th>
+                        <th>الإجراءات</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for report in reports %}
+                    <tr>
+                        <td>{{ report.report_number }}</td>
+                        <td>{{ report.customer.full_name }}</td>
+
+                        <td>
+                            {% if report.fraud_type == "other" and report.custom_fraud_type %}
+                                {{ report.custom_fraud_type }}
+                            {% else %}
+                                {{ report.get_fraud_type_display }}
+                            {% endif %}
+                        </td>
+
+                        <td>
+                            <span class="severity-badge severity-{{ report.severity }}">
+                                {{ report.get_severity_display }}
+                            </span>
+                        </td>
+
+                        <td>
+                            <span class="status-badge status-{{ report.status }}">
+                                {{ report.get_status_display }}
+                            </span>
+                        </td>
+
+                        <td>{{ report.incident_date|date:"Y/m/d" }}</td>
+
+                        <td>
+                            <div class="table-actions">
+                                <a href="{% url 'fraud_reports:fraud_report_detail' report.id %}" class="view-btn">عرض</a>
+                                <a href="{% url 'fraud_reports:fraud_report_update' report.id %}" class="edit-btn">تعديل</a><a href="{% url 'fraud_reports:fraud_report_delete' report.id %}" class="delete-btn">حذف</a>
+                            </div>
+                        </td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="7" class="empty-row">
+                            لا توجد بلاغات أمنية حتى الآن.
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

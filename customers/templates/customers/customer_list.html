@@ -1,0 +1,128 @@
+{% extends "dashboards/employee/base_employee.html" %}
+{% load static %}
+
+{% block title %}العملاء{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/customer_list.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<div class="customers-page">
+
+    <div class="page-header">
+
+        <div>
+            <h1>العملاء</h1>
+            <p>إدارة جميع العملاء المسجلين في النظام.</p>
+        </div>
+
+        <a href="{% url 'customers:customer_create' %}" class="primary-btn">
+            إضافة عميل
+        </a>
+
+    </div>
+
+    <div class="dashboard-card">
+
+        <form method="get" class="search-form">
+
+            <div class="search-box">
+                <i class="bi bi-search"></i>
+
+                <input
+                    type="text"
+                    name="q"
+                    value="{{ query }}"
+                    placeholder="ابحث بالاسم أو الهوية أو رقم الجوال"
+                >
+            </div>
+
+            <button class="search-btn">
+                بحث
+            </button>
+
+        </form>
+
+        <div class="table-wrapper">
+
+            <table class="customers-table">
+
+                <thead>
+
+                <tr>
+
+                    <th>الاسم</th>
+                    <th>رقم الهوية</th>
+                    <th>الجوال</th>
+                    <th>البريد</th>
+                    <th>الإجراءات</th>
+
+                </tr>
+
+                </thead>
+
+                <tbody>
+
+                {% for customer in customers %}
+
+                <tr>
+
+                    <td>{{ customer.full_name }}</td>
+
+                    <td>{{ customer.national_id }}</td>
+
+                    <td>{{ customer.phone }}</td>
+
+                    <td>
+                        {{ customer.email|default:"-" }}
+                    </td>
+
+                    <td>
+
+                        <div class="table-actions">
+
+                            <a href="{% url 'customers:customer_detail' customer.id %}" class="view-btn">
+                                عرض
+                            </a>
+
+                            <a href="{% url 'customers:customer_update' customer.id %}" class="edit-btn">
+                                تعديل
+                            </a>
+
+                            <a href="{% url 'customers:customer_delete' customer.id %}" class="delete-btn">
+                                حذف
+                            </a>
+
+                        </div>
+
+                    </td>
+
+                </tr>
+
+                {% empty %}
+
+                <tr>
+
+                    <td colspan="5" class="empty-row">
+
+                        لا يوجد عملاء حتى الآن.
+
+                    </td>
+
+                </tr>
+
+                {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

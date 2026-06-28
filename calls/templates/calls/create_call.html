@@ -1,0 +1,73 @@
+{% extends "dashboards/employee/base_employee.html" %}
+{% load static %}
+
+{% block title %}بدء اتصال موثق{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/call.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<div class="call-flow-page">
+
+    <div class="page-header">
+        <div>
+            <h1>اجراء الاتصال</h1>
+            <p>أكمل بيانات طلب الاتصال قبل إرساله للعميل.</p>
+        </div>
+    </div>
+
+    <div class="dashboard-card selected-customer-card">
+        <h3>بيانات العميل</h3>
+
+        <div class="customer-preview">
+            <div>
+                <span>اسم العميل</span>
+                <strong>{{ customer.full_name }}</strong>
+            </div>
+
+            <div>
+                <span>رقم الجوال</span>
+                <strong>{{ customer.phone }}</strong>
+            </div>
+
+            <div>
+                <span>رقم الهوية</span>
+                <strong>{{ customer.national_id }}</strong>
+            </div>
+        </div>
+    </div>
+
+    <form method="post" class="dashboard-card call-form-card">
+        {% csrf_token %}
+
+        <div class="form-grid">
+
+            <div class="form-group">
+                <label>نوع الخدمة</label>
+                {{ form.service_type }}
+            </div>
+
+            <div class="form-group">
+                <label>مستوى الأولوية</label>
+                {{ form.priority }}
+            </div>
+
+            <div class="form-group full-width">
+                <label>سبب التواصل</label>
+                {{ form.reason }}
+            </div>
+
+        </div>
+        <br>
+
+        <button type="submit" class="submit-btn">
+           اجراء الاتصال
+        </button>
+
+    </form>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,230 @@
+.call-waiting-page {
+    width: 100%;
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+.waiting-card {
+    text-align: center;
+}
+
+
+.waiting-card h1 {
+    margin: 0 0 10px;
+    color: var(--dark-color);
+}
+
+.waiting-card p {
+    max-width: 560px;
+    margin: 0 auto;
+    color: var(--muted-color);
+}
+
+.timer-box {
+    width: 120px;
+    height: 120px;
+    margin: 24px auto;
+    border-radius: 50%;
+    border: 8px solid rgba(0, 108, 79, 0.12);
+    background: rgba(0, 108, 79, 0.03);
+    color: var(--primary-color);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.timer-box span {
+    font-size: 1.6rem;
+    font-weight: var(--font-bold);
+    line-height: 1;
+}
+
+.timer-box small {
+    margin-top: 6px;
+    color: var(--muted-color);
+}
+
+.request-summary {
+    margin-top: 28px;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px;
+    text-align: right;
+}
+
+.request-summary div {
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+    padding: 14px;
+    background: rgba(0, 108, 79, 0.03);
+}
+
+.request-summary .full-width {
+    grid-column: 1 / -1;
+}
+
+.request-summary span {
+    display: block;
+    color: var(--muted-color);
+    margin-bottom: 6px;
+    font-size: var(--small-size);
+}
+
+.request-summary strong {
+    display: block;
+    color: var(--dark-color);
+    font-weight: var(--font-semibold);
+}
+
+.waiting-actions {
+    margin-top: 28px;
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+}
+
+.cancel-action {
+    min-height: var(--button-height);
+    padding: 0 22px;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--error-color);
+    background: var(--white-color);
+    color: var(--error-color);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: var(--font-semibold);
+}
+.waiting-actions .primary-action,
+.waiting-actions .secondary-action {
+    min-width: 180px;
+    min-height: var(--button-height);
+    padding: 0 22px;
+    border-radius: var(--radius-md);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: var(--font-semibold);
+    text-decoration: none;
+    transition: 0.25s ease;
+}
+
+.waiting-actions .primary-action {
+    background: var(--main-gradient);
+    color: var(--white-color);
+    border: 1px solid transparent;
+}
+
+.waiting-actions .secondary-action {
+    background: var(--white-color);
+    color: var(--primary-color);
+    border: 1px solid var(--primary-color);
+}
+
+.waiting-actions .primary-action:hover,
+.waiting-actions .secondary-action:hover {
+    transform: translateY(-2px);
+}
+
+
+
+
+@media (max-width: 991px) {
+    .call-waiting-page {
+        max-width: 100%;
+            .waiting-actions .primary-action,
+            .waiting-actions .secondary-action {
+                width: 100%;
+                min-width: 0;
+            }
+    }
+
+    .waiting-card {
+        padding: 24px;
+    }
+
+    .waiting-icon {
+        width: 70px;
+        height: 70px;
+        font-size: 1.8rem;
+    }
+
+    .request-summary {
+        gap: 12px;
+    }
+}
+
+
+
+@media (max-width: 767px) {
+    .waiting-card {
+        padding: 20px;
+    }
+
+    .request-summary {
+        grid-template-columns: 1fr;
+    }
+
+    .request-summary .full-width {
+        grid-column: auto;
+    }
+
+    .waiting-actions {
+        flex-direction: column;
+    }
+
+    .waiting-actions a {
+        width: 100%;
+    }
+
+    .waiting-card h1 {
+        font-size: var(--h3-size);
+    }
+
+    .waiting-card p {
+        font-size: var(--small-size);
+    }
+}
+
+
+@media (max-width: 480px) {
+    .waiting-card {
+        padding: 16px;
+        border-radius: var(--radius-md);
+    }
+
+    .waiting-icon {
+        width: 60px;
+        height: 60px;
+        font-size: 1.5rem;
+        margin-bottom: 16px;
+    }
+
+    .timer-box {
+        width: 96px;
+        height: 96px;
+        border-width: 6px;
+    }
+
+    .timer-box span {
+        font-size: 1.25rem;
+    }
+
+    .request-summary div {
+        padding: 12px;
+    }
+
+    .request-summary strong {
+        font-size: 0.9rem;
+        word-break: break-word;
+    }
+
+    .waiting-card h1 {
+        font-size: 1.2rem;
+    }
+
+    .waiting-card p {
+        font-size: 0.85rem;
+    }
+}

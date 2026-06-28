@@ -1,0 +1,185 @@
+{% extends "dashboards/employee/base_employee.html" %}
+{% load static %}
+
+{% block title %}المتابعات{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/followup.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<div class="followups-page">
+
+    <div class="page-header">
+        <div>
+            <h1>المتابعات</h1>
+            <p>إدارة جميع متابعات العملاء.</p>
+        </div>
+
+        <a href="{% url 'followups:followup_create' %}" class="primary-btn">
+            إضافة متابعة
+        </a>
+    </div>
+
+    <div class="stats-grid">
+
+        <div class="stat-card">
+            <div class="stat-icon">
+                <i class="bi bi-folder2-open"></i>
+            </div>
+
+            <div>
+                <span>المفتوحة</span>
+                <h2>{{ open_count }}</h2>
+            </div>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-icon warning">
+                <i class="bi bi-hourglass-split"></i>
+            </div>
+
+            <div>
+                <span>قيد المتابعة</span>
+                <h2>{{ in_progress_count }}</h2>
+            </div>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-icon success">
+                <i class="bi bi-check-circle"></i>
+            </div>
+
+            <div>
+                <span>المغلقة</span>
+                <h2>{{ closed_count }}</h2>
+            </div>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-icon danger">
+                <i class="bi bi-exclamation-circle"></i>
+            </div>
+
+            <div>
+                <span>المتأخرة</span>
+                <h2>{{ overdue_count }}</h2>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="dashboard-card">
+
+        <form method="get" class="search-form">
+
+            <div class="search-box">
+             
+
+                <input
+                    type="text"
+                    name="q"
+                    value="{{ query }}"
+                    placeholder="ابحث باسم العميل أو عنوان المتابعة">
+            </div>
+
+            <button class="search-btn">
+                بحث
+            </button>
+
+        </form>
+
+        <div class="table-wrapper">
+
+            <table class="followups-table">
+
+                <thead>
+
+                    <tr>
+                        <th>العميل</th>
+                        <th>العنوان</th>
+                        <th>الأولوية</th>
+                        <th>الحالة</th>
+                        <th>موعد المتابعة</th>
+                        <th>الإجراءات</th>
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                    {% for followup in followups %}
+
+                    <tr>
+
+                        <td>{{ followup.customer.full_name }}</td>
+
+                        <td>{{ followup.title }}</td>
+
+                        <td>
+                            <span class="priority-badge priority-{{ followup.priority }}">
+                                {{ followup.get_priority_display }}
+                            </span>
+                        </td>
+
+                        <td>
+                            <span class="status-badge status-{{ followup.status }}">
+                                {{ followup.get_status_display }}
+                            </span>
+                        </td>
+
+                        <td>
+                            {{ followup.due_date|date:"Y/m/d" }}
+
+                            {% if followup.due_time %}
+                                <br>
+                                {{ followup.due_time|time:"h:i A" }}
+                            {% endif %}
+                        </td>
+
+                        <td>
+
+                            <div class="table-actions">
+
+                                <a href="{% url 'followups:followup_detail' followup.id %}" class="view-btn">
+                                    عرض
+                                </a>
+
+                                <a href="{% url 'followups:followup_update' followup.id %}" class="edit-btn">
+                                    تعديل
+                                </a>
+
+                                <a href="{% url 'followups:followup_delete' followup.id %}" class="delete-btn">
+                                    حذف
+                                </a>
+
+                            </div>
+
+                        </td>
+
+                    </tr>
+
+                    {% empty %}
+
+                    <tr>
+
+                        <td colspan="6" class="empty-row">
+                            لا توجد متابعات حتى الآن.
+                        </td>
+
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

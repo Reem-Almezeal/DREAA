@@ -1,0 +1,89 @@
+{% extends "dashboards/employee/base_employee.html" %}
+{% load static %}
+
+{% block title %}تفاصيل المتابعة{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/followup.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<div class="followup-detail-page">
+
+    <div class="page-header">
+        <div>
+            <h1>تفاصيل المتابعة</h1>
+            <p>عرض بيانات المتابعة وحالة التواصل مع العميل.</p>
+        </div>
+
+        <div class="header-actions">
+            <a href="{% url 'followups:followup_update' followup.id %}" class="edit-main-btn">تعديل</a>
+            <a href="{% url 'followups:followup_delete' followup.id %}" class="delete-main-btn">حذف</a>
+        </div>
+    </div>
+
+    <div class="dashboard-card followup-profile">
+
+        <div class="followup-icon">
+            <i class="bi bi-calendar-check"></i>
+        </div>
+
+        <div>
+            <h2>{{ followup.title }}</h2>
+            <p>{{ followup.customer.full_name }}</p>
+        </div>
+
+        <span class="status-badge status-{{ followup.status }}">
+            {{ followup.get_status_display }}
+        </span>
+
+    </div>
+
+    <div class="details-grid">
+
+        <div class="dashboard-card">
+            <h3>بيانات المتابعة</h3>
+
+            <div class="info-list">
+                <div><span>العميل</span><strong>{{ followup.customer.full_name }}</strong></div>
+                <div><span>الأولوية</span><strong>{{ followup.get_priority_display }}</strong></div>
+                <div><span>الحالة</span><strong>{{ followup.get_status_display }}</strong></div>
+                <div><span>موعد المتابعة</span><strong>{{ followup.due_date|date:"Y/m/d" }}</strong></div>
+            </div>
+        </div>
+
+        <div class="dashboard-card">
+            <h3>تفاصيل التواصل</h3>
+
+            <div class="info-list">
+                <div><span>الموظف</span><strong>{{ followup.employee.username }}</strong></div>
+                <div><span>وقت المتابعة</span><strong>{{ followup.due_time|default:"-" }}</strong></div>
+                <div><span>تاريخ الإنشاء</span><strong>{{ followup.created_at|date:"Y/m/d - h:i A" }}</strong></div>
+                <div><span>آخر تحديث</span><strong>{{ followup.updated_at|date:"Y/m/d - h:i A" }}</strong></div>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="dashboard-card">
+        <h3>سبب المتابعة</h3>
+        <p class="detail-text">{{ followup.reason }}</p>
+    </div>
+
+    <div class="dashboard-card">
+        <h3>الملاحظات</h3>
+        <p class="detail-text">{{ followup.notes|default:"لا توجد ملاحظات." }}</p>
+    </div>
+
+    {% if followup.status != "closed" %}
+    <div class="form-actions">
+        <a href="{% url 'followups:close_followup' followup.id %}" class="primary-btn">
+            إغلاق المتابعة
+        </a>
+    </div>
+    {% endif %}
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,133 @@
+{% extends "dashboards/employee/base_employee.html" %}
+{% load static %}
+
+{% block title %}{{ title }}{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/fraud_report.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<div class="fraud-form-page">
+
+    <div class="page-header">
+        <div>
+            <h1>{{ title }}</h1>
+            <p>تسجيل بلاغ أمني رسمي للعميل ضمن النظام البنكي</p>
+    </div>
+
+    <form method="post" class="fraud-form">
+        {% csrf_token %}
+
+        <div class="dashboard-card">
+            <div class="section-title">
+                بيانات العميل والاتصال
+            </div>
+
+            <div class="form-grid">
+                <div class="form-group">
+                    <label>{{ form.customer.label }}</label>
+                    {{ form.customer }}
+                </div>
+
+                <div class="form-group">
+                    <label>{{ form.call_request.label }}</label>
+                    {{ form.call_request }}
+                </div>
+
+                <div class="form-group">
+                    <label>{{ form.incident_date.label }}</label>
+                    {{ form.incident_date }}
+                </div>
+            </div>
+        </div>
+
+        <div class="dashboard-card">
+            <div class="section-title">
+                تفاصيل الاحتيال
+            </div>
+
+            <div class="form-grid">
+                <div class="form-group">
+                    <label>{{ form.fraud_type.label }}</label>
+                    {{ form.fraud_type }}
+                </div>
+
+                <div class="form-group custom-fraud-field" id="customFraudField">
+                    <label>{{ form.custom_fraud_type.label }}</label>
+                    {{ form.custom_fraud_type }}
+                </div>
+
+                <div class="form-group">
+                    <label>{{ form.severity.label }}</label>
+                    {{ form.severity }}
+                </div>
+
+                <div class="form-group">
+                    <label>{{ form.status.label }}</label>
+                    {{ form.status }}
+                </div>
+
+                <div class="form-group">
+                    <label>{{ form.suspicious_phone.label }}</label>
+                    {{ form.suspicious_phone }}
+                </div>
+
+                <div class="form-group">
+                    <label>{{ form.suspicious_link.label }}</label>
+                    {{ form.suspicious_link }}
+                </div>
+
+                <div class="form-group">
+                    <label>{{ form.amount.label }}</label>
+                    {{ form.amount }}
+                </div>
+
+                <div class="form-group full-width">
+                    <label>{{ form.description.label }}</label>
+                    {{ form.description }}
+                </div>
+            </div>
+        </div>
+
+        <div class="dashboard-card">
+            <div class="section-title">
+                الإجراءات والتوصيات
+            </div>
+
+            <div class="form-grid">
+                <div class="form-group full-width">
+                    <label>{{ form.action_taken.label }}</label>
+                    {{ form.action_taken }}
+                </div>
+
+                <div class="form-group full-width">
+                    <label>{{ form.recommendation.label }}</label>
+                    {{ form.recommendation }}
+                </div>
+            </div>
+
+            <div class="checks-grid">
+                <label>{{ form.is_customer_account_secured }} <span>تم تأمين حساب العميل</span></label>
+                <label>{{ form.is_card_blocked }} <span>تم إيقاف البطاقة</span></label>
+                <label>{{ form.is_escalated_to_supervisor }} <span>تم التصعيد للمشرف</span></label>
+                <label>{{ form.is_ready_for_sama_report }} <span>جاهز لتقرير البنك المركزي</span></label>
+            </div>
+        </div><div class="form-actions">
+            <a href="{% url 'fraud_reports:fraud_report_list' %}" class="secondary-btn">رجوع</a>
+
+            <button type="submit" class="primary-btn">
+                <i class="bi bi-check-circle"></i>
+                {{ button_text }}
+            </button>
+        </div>
+    </form>
+
+</div>
+
+{% endblock %}
+
+{% block extra_js %}
+<script src="{% static 'js/fraud_report.js' %}"></script>
+{% endblock %}

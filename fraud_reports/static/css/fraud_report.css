@@ -1,0 +1,451 @@
+.fraud-page{
+    display:flex;
+    flex-direction:column;
+    gap:24px;
+}
+
+.fraud-stats{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:18px;
+}
+
+.stat-card{
+    background:var(--white-color);
+    border:1px solid var(--border-color);
+    border-radius:var(--radius-lg);
+    padding:22px;
+    box-shadow:var(--shadow-sm);
+}
+
+.stat-card span{
+    color:var(--muted-color);
+    font-size:var(--small-size);
+}
+
+.stat-card strong{
+    display:block;
+    margin-top:8px;
+    color:var(--primary-color);
+    font-size:2rem;
+}
+
+.stat-card.warning strong{color:var(--secondary-color);}
+.stat-card.danger strong{color:#dc3545;}
+.stat-card.sama strong{color:#0d6efd;}
+
+.primary-btn,
+.search-btn{
+    min-height:var(--button-height);
+    padding:0 22px;
+    border:0;
+    border-radius:var(--radius-md);
+    background:var(--main-gradient);
+    color:var(--white-color);
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    gap:8px;
+    font-weight:var(--font-semibold);
+    text-decoration:none;
+    cursor:pointer;
+}
+
+.dashboard-card{
+    background:var(--white-color);
+    border:1px solid var(--border-color);
+    border-radius:var(--radius-lg);
+    padding:var(--card-padding);
+    box-shadow:var(--shadow-sm);
+}
+
+.new-methods{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:12px;
+    margin-top:16px;
+}
+
+.method-card{
+    border:1px solid var(--border-color);
+    border-radius:var(--radius-md);
+    padding:14px;
+    background:rgba(220,53,69,.04);
+}
+
+.method-card span{
+    display:block;
+    color:var(--dark-color);
+    font-weight:var(--font-semibold);
+}
+
+.method-card small{
+    color:var(--muted-color);
+}
+
+.search-form{
+    display:flex;
+    gap:12px;
+    margin-bottom:22px;
+}
+
+.search-box{
+    flex:1;
+    min-height:var(--input-height);
+    border:1px solid var(--border-color);
+    border-radius:var(--radius-md);
+    padding:0 14px;
+    display:flex;
+    align-items:center;
+    gap:10px;
+}
+
+.search-box input{
+    width:100%;
+    border:0;
+    outline:0;
+    background:transparent;
+    font-family:inherit;
+}
+
+.table-wrapper{
+    overflow-x:auto;
+}
+
+.fraud-table{
+    width:100%;
+    border-collapse:collapse;
+    min-width:950px;
+}
+
+.fraud-table th,
+.fraud-table td{
+    padding:15px 14px;
+    text-align:right;
+    border-bottom:1px solid var(--border-color);
+    white-space:nowrap;
+}
+
+.fraud-table th{
+    background:rgba(0,108,79,.06);
+    color:var(--dark-color);
+    font-weight:var(--font-bold);
+}
+
+.severity-badge,
+.status-badge{
+    padding:7px 12px;
+    border-radius:999px;
+    font-size:var(--small-size);
+    font-weight:var(--font-semibold);
+}
+
+.severity-low{background:#e8f8ee;color:#1d7a3d;}
+.severity-medium{background:#fff7db;color:#a76d00;}
+.severity-high{background:#ffe8cc;color:#d35400;}
+.severity-critical{background:#fdecec;color:#c0392b;}
+
+.status-open{background:#e7f1ff;color:#1565c0;}
+.status-under_review{background:#fff4d6;color:#c58a00;}
+.status-escalated{background:#fdecec;color:#c0392b;}
+.status-reported_to_sama{background:#eef2ff;color:#4338ca;}
+.status-closed{background:#ececec;color:#555;}
+
+.table-actions{
+    display:flex;
+    gap:8px;
+}
+
+.table-actions a{
+    padding:8px 12px;
+    border-radius:var(--radius-sm);
+    text-decoration:none;
+    font-size:var(--small-size);
+    font-weight:var(--font-semibold);
+}
+
+.view-btn{background:#eef5ff;color:#1565c0;}
+.edit-btn{background:#fff6dd;color:#d68910;}
+.delete-btn{background:#fdecec;color:#c0392b;}
+
+.empty-row,
+.empty-text{
+    text-align:center;
+    color:var(--muted-color);
+}
+.fraud-form-page,
+.fraud-form {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.section-title {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 22px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--border-color);
+    color: var(--dark-color);
+    font-weight: var(--font-bold);
+}
+
+.section-title i {
+    color: var(--primary-color);
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 22px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.form-group label {
+    color: var(--dark-color);
+    font-weight: var(--font-semibold);
+}
+
+.full-width {
+    grid-column: span 2;
+}
+
+.form-control,
+.form-select {
+    width: 100%;
+    min-height: var(--input-height);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+    padding: 0 14px;
+    font-family: inherit;
+}
+
+textarea.form-control {
+    min-height: 110px;
+    padding: 14px;
+}
+
+.checks-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px;
+    margin-top: 22px;
+}
+
+.checks-grid label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 14px;
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+    background: rgba(0, 108, 79, 0.03);
+    font-weight: var(--font-semibold);
+}
+
+.form-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+}
+
+.secondary-btn {
+    min-height: var(--button-height);
+    padding: 0 22px;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--border-color);
+    color: var(--text-color);
+    background: var(--white-color);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: var(--font-semibold);
+    text-decoration: none;
+}
+
+
+.fraud-info-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+}
+
+.fraud-info-grid div {
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+    padding: 14px;
+    background: rgba(0, 108, 79, 0.03);
+}
+
+.fraud-info-grid span {
+    display: block;
+    color: var(--muted-color);
+    margin-bottom: 6px;
+    font-size: var(--small-size);
+}
+
+.fraud-info-grid strong {
+    color: var(--dark-color);
+}
+
+.recommendation-box {
+    border-right: 4px solid var(--primary-color);
+    background: rgba(0, 108, 79, 0.05);
+    padding: 16px;
+    border-radius: var(--radius-md);
+}
+
+.detail-text {
+    color: var(--text-color);
+    line-height: 1.9;
+}
+
+.delete-page{
+    min-height:60vh;
+    display:grid;
+    place-items:center;
+}
+
+.delete-card{
+    width:min(540px,100%);
+    background:var(--white-color);
+    border:1px solid var(--border-color);
+    border-radius:var(--radius-lg);
+    padding:36px;
+    text-align:center;
+    box-shadow:var(--shadow-md);
+}
+
+.delete-icon{
+    width:76px;
+    height:76px;
+    margin:0 auto 18px;
+    border-radius:50%;
+    display:grid;
+    place-items:center;
+    background:rgba(220,53,69,.12);
+    color:#dc3545;
+    font-size:2rem;
+}
+
+.customer-summary{
+    display:flex;
+    flex-direction:column;
+    gap:12px;
+    margin:24px 0;
+}
+
+.customer-summary div{
+    display:flex;
+    justify-content:space-between;
+    padding:14px 16px;
+    border-radius:var(--radius-md);
+    background:#f8fafc;
+}
+
+.delete-actions{
+    display:flex;
+    gap:12px;
+}
+
+.delete-actions>*{
+    flex:1;
+}
+
+.danger-btn{
+    min-height:var(--button-height);
+    border:0;
+    border-radius:var(--radius-md);
+    background:#dc3545;
+    color:#fff;
+    font-weight:var(--font-semibold);
+    cursor:pointer;
+}
+
+
+@media(max-width:991px){
+    .fraud-stats{
+        grid-template-columns:repeat(2,1fr);
+    }
+
+    .new-methods{
+        grid-template-columns:repeat(2,1fr);
+    }
+        .form-grid,
+    .checks-grid {
+        gap: 18px;
+    }
+        .fraud-info-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+}
+
+@media(max-width:767px){
+    .page-header{
+        flex-direction:column;
+        align-items:stretch;
+    }
+
+    .primary-btn{
+        width:100%;
+    }
+
+    .search-form{
+        flex-direction:column;
+    }
+
+    .search-btn{
+        width:100%;
+    }
+
+    .new-methods{
+        grid-template-columns:1fr;
+    }
+        .form-grid,
+    .checks-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .full-width {
+        grid-column: auto;
+    }
+
+    .form-actions {
+        flex-direction: column;
+    }
+
+    .primary-btn,
+    .secondary-btn {
+        width: 100%;
+    }
+        .fraud-info-grid {
+        grid-template-columns: 1fr;
+    }
+        .delete-actions{
+        flex-direction:column;
+    }
+}
+
+@media(max-width:480px){
+    .fraud-stats{grid-template-columns:1fr;
+    }
+
+    .dashboard-card,
+    .stat-card{
+        padding:16px;
+    }
+
+    .fraud-table{
+        min-width:850px;
+    }
+        .dashboard-card {
+        padding: 16px;
+    }
+}

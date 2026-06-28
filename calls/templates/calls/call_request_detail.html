@@ -1,0 +1,86 @@
+{% extends "dashboards/employee/base_employee.html" %}
+{% load static %}
+
+{% block title %}بانتظار موافقة العميل{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/call_request_detail.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<div class="call-waiting-page">
+
+    <div class="dashboard-card waiting-card">
+
+
+        <h1>بانتظار الرد</h1>
+
+        <p>
+            تم إرسال طلب الاتصال إلى تطبيق العميل، وسيتم بدء الاتصال عند الموافقة.
+        </p>
+
+        <div class="timer-box">
+            <span id="waitingTimer">02:00</span>
+            <small>دقيقة</small>
+        </div>
+
+        <div class="request-summary">
+
+            <div>
+                <span>رقم الطلب</span>
+                <strong>{{ call_request.request_number }}</strong>
+            </div>
+
+            <div>
+                <span>العميل</span>
+                <strong>{{ call_request.customer.full_name }}</strong>
+            </div>
+
+            <div>
+                <span>نوع الخدمة</span>
+                <strong>{{ call_request.get_service_type_display }}</strong>
+            </div>
+
+            <div>
+                <span>الأولوية</span>
+                <strong>{{ call_request.get_priority_display }}</strong>
+            </div>
+
+            <div class="full-width">
+                <span>سبب التواصل</span>
+                <strong>{{ call_request.reason }}</strong>
+            </div>
+
+            <div>
+                <span>الحالة</span>
+                <strong id="statusText">{{ call_request.get_status_display }}</strong>
+            </div>
+
+        </div>
+
+        <div class="waiting-actions">
+            <a href="{% url 'calls:cancel_call_request' call_request.id %}" class="cancel-action">
+                إلغاء الاتصال
+            </a>
+
+            <a href="{% url 'calls:select_customer' %}" class="primary-action">
+                    عرض طلبات الاتصال
+            </a>
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}
+
+{% block extra_js %}
+
+<input type="hidden" id="call-id" value="{{ call_request.id }}">
+
+<input type="hidden" id="active-url"value="{% url 'calls:active_call' call_request.id %}">
+
+<script src="{% static 'js/call_request_detail.js' %}"></script>
+
+{% endblock %}
